@@ -241,6 +241,12 @@ impl Tunn {
         }
     }
 
+    /// XRAY-PATCH: the next handshake uses `preshared_key`; sessions stay
+    /// (wireguard-go `IpcSet` `preshared_key`).
+    pub fn set_preshared_key(&mut self, preshared_key: Option<[u8; 32]>) {
+        self.handshake.set_preshared_key(preshared_key);
+    }
+
     /// Encapsulate a single packet from the tunnel interface.
     /// Returns TunnResult.
     ///

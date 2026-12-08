@@ -323,6 +323,12 @@ impl Tunn {
         }
     }
 
+    /// XRAY-PATCH: changes the keepalive of a live tunnel; sessions and
+    /// timers stay (wireguard-go `IpcSet` `persistent_keepalive_interval`).
+    pub fn set_persistent_keepalive(&mut self, persistent_keepalive: Option<u16>) {
+        self.timers.persistent_keepalive = usize::from(persistent_keepalive.unwrap_or(0));
+    }
+
     pub fn persistent_keepalive(&self) -> Option<u16> {
         let keepalive = self.timers.persistent_keepalive;
 
