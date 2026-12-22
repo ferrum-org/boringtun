@@ -25,3 +25,10 @@ stay and the next handshake uses the new preshared key. A keepalive turned on
 fires at the next timer tick. Tests:
 `xray_wireguard` `device::tests::a_new_keepalive_or_preshared_key_keeps_the_session`
 and the e2e `wireguard_inbound_re_add_keeps_the_session_like_the_go_server`.
+
+## 2. x25519-dalek 3
+
+`Cargo.toml`, `noise/handshake.rs`: upstream asks for x25519-dalek 2, which
+brings curve25519-dalek 4 (RUSTSEC-2026-0620). Version 3 takes its keys from
+the system with `ReusableSecret::random`, so no `rand_core` 0.6 generator is
+passed in. ferrum has one curve25519-dalek with it.
