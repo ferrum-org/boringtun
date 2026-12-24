@@ -32,3 +32,13 @@ and the e2e `wireguard_inbound_re_add_keeps_the_session_like_the_go_server`.
 brings curve25519-dalek 4 (RUSTSEC-2026-0620). Version 3 takes its keys from
 the system with `ReusableSecret::random`, so no `rand_core` 0.6 generator is
 passed in. ferrum has one curve25519-dalek with it.
+
+## 3. The handshake timestamp counts like the other implementations
+
+`noise/handshake.rs` (`TimeStamper::stamp`): upstream adds 37 s to the Unix
+time in the TAI64N timestamp, the leap seconds of today; the Linux kernel and
+wireguard-go add 10 s. A responder takes a handshake only if its timestamp is
+later than the last one of the same key, so after a boringtun client another
+implementation with that key was refused for up to 27 s. The base is 10 s now.
+Test: ferrum's contract
+`wire::wireguard::clients_of_one_key_take_turns`.
